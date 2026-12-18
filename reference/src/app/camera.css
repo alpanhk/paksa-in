@@ -1,0 +1,335 @@
+.camera-screen {
+  background: #362e2b;
+  color: white;
+}
+.camera-image,
+.camera-screen video,
+.camera-gradient {
+  position: absolute;
+  inset: 0;
+}
+.camera-image,
+.camera-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: filter 0.25s;
+}
+.camera-screen.flash :is(.camera-image, video) {
+  filter: brightness(1.25) saturate(0.94);
+}
+.camera-screen video {
+  opacity: 0;
+  pointer-events: none;
+}
+.camera-screen video.viewing {
+  opacity: 1;
+}
+.camera-screen video.viewing.user {
+  scale: -1 1;
+}
+.camera-gradient {
+  background: linear-gradient(to bottom, #0c0a1357, transparent 26%, transparent 68%, #06041445 100%);
+  pointer-events: none;
+}
+.camera-heading {
+  position: absolute;
+  top: 62px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.camera-heading h2 {
+  flex: 1;
+  line-height: 1.3;
+  font-size: 18.5px;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  text-shadow: 0 1px 6px #0006;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.camera-heading button {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #16131e5c;
+  color: white;
+  backdrop-filter: blur(16px);
+}
+.camera-heading button[aria-pressed="true"] {
+  background: #ffd441;
+  color: #201701;
+}
+.finder {
+  pointer-events: none;
+  position: absolute;
+  width: 250px;
+  height: 247px;
+  left: calc(50% - 125px);
+  top: 177px;
+  filter: drop-shadow(0 1px 4px #0a0a1a25);
+}
+.finder i {
+  position: absolute;
+  width: 41px;
+  height: 41px;
+  border-color: #fff;
+  border-style: solid;
+}
+.finder i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 4px 0 0 4px;
+  border-top-left-radius: 22px;
+}
+.finder i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 4px 4px 0 0;
+  border-top-right-radius: 22px;
+}
+.finder i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 4px 4px;
+  border-bottom-left-radius: 22px;
+}
+.finder i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-width: 0 4px 4px 0;
+  border-bottom-right-radius: 22px;
+}
+.finder.scanning::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  top: 2%;
+  left: 0;
+  background: linear-gradient(90deg, #fff0, #fff, #fff0);
+  box-shadow: 0 0 10px #f2f9ff;
+  animation: scan 0.85s ease-in-out infinite alternate;
+}
+@keyframes scan {
+  to {
+    top: 98%;
+  }
+}
+.tap-photo {
+  position: absolute;
+  inset: 107px 0 227px;
+  width: 100%;
+}
+.camera-glass {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 30px;
+  background: linear-gradient(140deg, #ffffffcf, #ffffffa6);
+  backdrop-filter: blur(29px) saturate(1.3);
+  border: 1.4px solid #ffffffc9;
+  box-shadow: 0 4px 24px #15132a1a;
+  border-radius: 31px;
+  text-align: left;
+  color: #121015;
+  overflow: hidden;
+  padding: 23px 16px 15px;
+}
+.analysis {
+  display: grid;
+  gap: 19px;
+}
+.analysis.preview:hover {
+  background-color: #fff2;
+}
+.analysis-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 0 6px;
+}
+.analysis-info strong {
+  display: block;
+  font-size: 23.5px;
+  line-height: 29px;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+}
+.analysis-info > span:last-child > span {
+  display: block;
+  font-size: 16.25px;
+  text-wrap: pretty;
+  letter-spacing: -0.016em;
+  line-height: 21px;
+  font-weight: 470;
+  color: #343139;
+  margin-top: 5px;
+}
+.spinner {
+  flex: none;
+  display: inline-block;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin-top: 5px;
+  animation: turn 1.15s steps(12) infinite;
+}
+.spinner i {
+  position: absolute;
+  width: 4.5px;
+  height: 11px;
+  background: #42434d;
+  top: 0;
+  left: 17.75px;
+  border-radius: 5px;
+  transform-origin: 50% 20px;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.camera-warning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #8c350c;
+  font-size: 16.35px;
+  letter-spacing: -0.023em;
+  font-weight: 655;
+  background: #ffcca3da;
+  min-height: 50px;
+  border-radius: 18px;
+  padding: 5px 8px;
+}
+.photo-mode {
+  position: absolute;
+  top: 119px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 7px 16px;
+  background: #1817208c;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 560;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+}
+.capture-zone {
+  position: absolute;
+  padding: 90px 15px 39px;
+  inset: auto 0 0;
+  text-align: center;
+  background: linear-gradient(#0000, #000a 30%, #000d);
+}
+.capture-zone p {
+  font-size: 16px;
+  margin: 0 auto 18px;
+  max-width: 285px;
+  text-shadow: 0 1px 4px #0008;
+}
+.capture-controls {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.capture-controls button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 18px;
+}
+.capture-controls button:disabled:not(.take-photo) {
+  opacity: 0.4;
+}
+.capture-controls .thumb {
+  width: 49px;
+  height: 49px;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid white;
+  border-radius: 12px;
+}
+.capture-controls .real-cam {
+  height: 49px;
+  width: 49px;
+  border-radius: 50%;
+  background: #ffffff3d;
+  display: grid;
+  place-items: center;
+}
+.shutter {
+  height: 77px;
+  width: 77px;
+  border: 4px solid white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.shutter i {
+  width: 61px;
+  height: 61px;
+  color: #111;
+  background: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: all 0.25s ease;
+}
+.shutter.video-mode i {
+  background: #ff3a37;
+}
+.shutter.record i {
+  height: 30px;
+  width: 30px;
+  border-radius: 5px;
+}
+.camera-state {
+  padding: 24px 21px 21px;
+  text-align: center;
+  background-color: #ffffff49;
+  animation: slideup 0.32s ease-out;
+}
+.camera-state h3 {
+  font-size: 26px;
+  margin: 7px 0;
+}
+.camera-state .detected {
+  display: block;
+  color: #504b52;
+  font-weight: 550;
+  font-size: 15px;
+  margin-top: 6px;
+}
+.camera-state p {
+  margin: 17px auto;
+  font-size: 17.5px;
+}
+.camera-state button {
+  margin-top: 10px;
+}
+.camera-state input {
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+  width: 100%;
+  text-align: center;
+}
